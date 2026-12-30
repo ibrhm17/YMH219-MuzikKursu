@@ -1,6 +1,6 @@
 # Veritabanı tasarımı
 
-SQLite veritabanında birbirine bağlı 10 tablo vardır. Tablolar, program ilk açıldığında Entity Framework Core tarafından oluşturulur.
+SQLite veritabanında 10 tablo ve aralarında 10 ilişki vardır. Tablolar, program ilk açıldığında Entity Framework Core tarafından oluşturulur.
 
 ```mermaid
 erDiagram
