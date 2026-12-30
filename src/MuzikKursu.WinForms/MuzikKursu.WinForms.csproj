@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <EnableWindowsTargeting>true</EnableWindowsTargeting>
+    <AssemblyName>MuzikKursu</AssemblyName>
+    <Product>Müzik Kursu Otomasyonu</Product>
+    <SatelliteResourceLanguages>tr;en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="DevExpress.Win.Design" Version="26.2.3" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\MuzikKursu.Data\MuzikKursu.Data.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Windows Forms projelerinde bu ikisi örtük olarak gelmez. -->
+    <Using Include="System.IO" />
+    <Using Include="System.Net.Http" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <EmbeddedResource Include="Simgeler\*.svg" LogicalName="Simge.%(Filename)" />
+  </ItemGroup>
+</Project>
