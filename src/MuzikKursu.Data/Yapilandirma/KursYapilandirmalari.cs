@@ -33,7 +33,7 @@ internal sealed class KursYapilandirmasi : IEntityTypeConfiguration<Kurs>
         b.HasDiscriminator<string>("KursTuru")
             .HasValue<BireyselKurs>("Bireysel")
             .HasValue<GrupKursu>("Grup");
-        b.Property("KursTuru").HasMaxLength(20);
+        b.Property<string>("KursTuru").HasMaxLength(20);
         b.Property(k => k.Ad).HasMaxLength(100).IsRequired();
         b.HasOne(k => k.Enstruman).WithMany().HasForeignKey(k => k.EnstrumanId).OnDelete(DeleteBehavior.Restrict);
         b.HasOne(k => k.Egitmen).WithMany(e => e.Kurslar).HasForeignKey(k => k.EgitmenId).OnDelete(DeleteBehavior.Restrict);
