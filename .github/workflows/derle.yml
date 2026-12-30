@@ -1,0 +1,19 @@
+name: Derle ve test et
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  derle:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - name: Derle
+        run: dotnet build MuzikKursu.sln -c Release
+      - name: Test et
+        run: dotnet test MuzikKursu.sln -c Release --no-build --logger "console;verbosity=normal"
