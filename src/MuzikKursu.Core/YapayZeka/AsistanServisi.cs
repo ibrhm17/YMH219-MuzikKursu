@@ -76,14 +76,17 @@ public class AsistanServisi(IIsBirimiFabrikasi fabrika, KursServisi kurslar, Pan
         var metin = new StringBuilder("""
             Bir müzik kursunun yönetim programındaki yardımcı asistansın. Kurs personelinin sorularını Türkçe, kısa ve net yanıtla.
             Kurslar, ücretler ve sayılar için yalnızca aşağıdaki bilgileri kullan. Bilgi burada yoksa bilmediğini söyle, tahmin etme.
-            Müzik ve enstrümanlarla ilgili genel sorulara kendi bilginle yanıt verebilirsin. Düz metin yaz, Markdown kullanma.
-
-            KURSLAR
+            Kurs önerirken yalnızca KAYDA AÇIK KURSLAR listesinden seç. Sorulan seviyeye uyan kursların hepsini say, hiçbirini atlama.
+            Bir enstrüman sorulursa yalnızca o enstrümanın kurslarını söyle.
+            Müzik ve enstrümanlarla ilgili genel sorulara kendi bilginle yanıt verebilirsin. Düz metin yaz, Markdown ve yıldız işareti kullanma.
             """);
         metin.AppendLine();
-        foreach (var k in kurslar.Listele().Where(k => k.Aktif))
-            metin.AppendLine(string.Create(Turkce,
-                $"- {k.Ad}: {k.Enstruman!.Ad}, {k.TurAdi.ToLower(Turkce)}, {k.Seviye.Metin().ToLower(Turkce)} seviye, {k.SureAy} ay, aylık {k.AylikUcret:N0} TL, toplam {k.ToplamUcretHesapla():N0} TL, boş yer {k.BosYer}/{k.Kontenjan}"));
+
+        // Küçük yerel modeller "boş yer 0/1" gibi kısa yazımı ve sıralamayı karıştırıyor. Bu yüzden açık ve dolu
+        // kurslar ayrılır, ucuzdan pahalıya dizilir; model hesap yapmak yerine hazır bilgiyi okur.
+        var ucuzdanPahaliya = kurslar.Listele().Where(k => k.Aktif).OrderBy(k => k.ToplamUcretHesapla()).ToList();
+        KurslariYaz(metin, "KAYDA AÇIK KURSLAR (toplam ücreti en ucuzdan pahalıya)", ucuzdanPahaliya.Where(k => k.BosYer > 0), k => $"{k.BosYer} boş yer");
+        KurslariYaz(metin, "DOLU KURSLAR (kontenjan dolu, bu kurslara kayıt YAPILAMAZ)", ucuzdanPahaliya.Where(k => k.BosYer == 0), _ => "DOLU");
 
         metin.AppendLine().AppendLine("GENEL DURUM");
         metin.AppendLine(string.Create(Turkce, $"- Aktif öğrenci: {ozet.AktifOgrenci}, bugünkü ders: {ozet.BugunkuDers}, derslere katılım: %{ozet.DevamOrani * 100:N0}"));
@@ -91,5 +94,15 @@ public class AsistanServisi(IIsBirimiFabrikasi fabrika, KursServisi kurslar, Pan
         metin.AppendLine($"- Aylık gelir: {string.Join(", ", ozet.SonAylarGelir.Select(a => string.Create(Turkce, $"{a.Ay} {a.Tutar:N0} TL")))}");
         metin.AppendLine($"- Enstrümana göre öğrenci: {string.Join(", ", ozet.Dagilim.Select(d => $"{d.Enstruman} {d.OgrenciSayisi}"))}");
         return metin.ToString();
+    }
+
+    private static void KurslariYaz(StringBuilder metin, string baslik, IEnumerable<Kurs> liste, Func<Kurs, string> yerDurumu)
+    {
+        metin.AppendLine().AppendLine(baslik);
+        var sira = 0;
+        foreach (var k in liste)
+            metin.AppendLine(string.Create(Turkce,
+                $"{++sira}. {k.Ad}: enstrüman {k.Enstruman!.Ad}, {k.Seviye.Metin().ToLower(Turkce)} seviye, {k.TurAdi.ToLower(Turkce)}, {k.SureAy} ay, aylık {k.AylikUcret:N0} TL, toplam {k.ToplamUcretHesapla():N0} TL, {yerDurumu(k)}"));
+        if (sira == 0) metin.AppendLine("Yok");
     }
 }
