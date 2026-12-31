@@ -77,6 +77,7 @@ tests/MuzikKursu.Tests    Gerçek SQLite dosyası üzerinde çalışan testler
 
 - [Sınıf yapısı ve kullanılan OOP kavramları](docs/mimari.md)
 - [Veritabanı tasarımı ve ER şeması](docs/veritabani.md)
+- [Proje raporu (PDF)](docs/rapor/Muzik_Kursu_Otomasyonu_Rapor.pdf) ve [Word sürümü](docs/rapor/Muzik_Kursu_Otomasyonu_Rapor.docx)
 
 ## Ekranlar
 
