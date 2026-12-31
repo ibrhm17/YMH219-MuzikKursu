@@ -48,6 +48,10 @@ public sealed class AnaForm : RibbonForm
         _sil = Dugme(kayitGrubu, "Sil", "sil", () => (_acik as IDuzenlenebilirModul)?.Sil());
         Dugme(kayitGrubu, "Yenile", "yenile", () => Arayuz.Dene(this, () => _acik?.Yenile()), Keys.F5);
         Dugme(kayitGrubu, "Hakkında", "kullanici", () => Arayuz.Bilgi(this, "Müzik Kursu Otomasyonu\nİbrahim Yıldırım"));
+        Dugme(kayitGrubu, "Merhaba", "tamam", () => Arayuz.Bilgi(this, "Merhaba hocam!"));
+        Dugme(kayitGrubu, "Ödemeler", "odeme", () => Ac(typeof(OdemeModulu)));
+        Dugme(kayitGrubu, "Hızlı kayıt", "ogrenci", () => new OgrenciFormu(_uygulama, null).ShowDialog(this));
+        Dugme(kayitGrubu, "Çıkış", "sil", () => Close());
         _pdf = Dugme(aktarGrubu, "PDF", "pdf", () => (_acik as IAktarilabilirModul)?.PdfeAktar());
         _excel = Dugme(aktarGrubu, "Excel", "excel", () => (_acik as IAktarilabilirModul)?.ExceleAktar());
         sayfa.Groups.AddRange([kayitGrubu, _ekGrup, aktarGrubu]);

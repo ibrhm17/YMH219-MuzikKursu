@@ -11,6 +11,12 @@ public sealed class OgrenciModulu(Uygulama uygulama) : ListeModulu<OgrenciSatiri
 {
     public override string Baslik => "Öğrenciler";
 
+    public override IEnumerable<ModulIslemi> EkIslemler =>
+        [new("Öğrenci sayısı", "ogrenci", SayiyiGoster)];
+
+    private void SayiyiGoster() =>
+        Arayuz.Bilgi(this, $"Aktif öğrenci: {Uygulama.Ogrenciler.Listele().Count(o => o.Aktif)}");
+
     protected override IReadOnlyList<SutunTanimi> Sutunlar =>
     [
         new("AdSoyad", "Ad soyad", 160), new("Yas", "Yaş", 50), new("Telefon", "Telefon", 110), new("Seviye", "Seviye", 90),
