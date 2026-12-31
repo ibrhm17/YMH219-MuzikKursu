@@ -29,6 +29,23 @@ public sealed class YapayZekaTestleri
 
         Assert.Equal("Selam", await servis.YanitAlAsync("yönerge", [new(true, "Selam")]));
         Assert.Equal("http://localhost:11434/api/chat", sahte.Adres);
+        Assert.Contains("\"temperature\":0", sahte.Govde);
+    }
+
+    [Fact]
+    public void Dolu_ve_acik_kurslar_modele_ayri_listelerde_verilir()
+    {
+        using var ortam = new TestOrtami();
+        var dolu = ortam.KursEkle(new BireyselKurs());
+        ortam.KursEkle(new GrupKursu { AzamiKisi = 4 });
+        ortam.Kayitlar.KayitYap(ortam.OgrenciEkle().Id, dolu.Id, DateTime.Today);
+        var asistan = new AsistanServisi(ortam.Veritabani, ortam.Kurslar, new PanelServisi(ortam.Veritabani, ortam.Odemeler), () => new CasusSohbet());
+
+        var bolumler = asistan.GenelYonerge().Split("DOLU KURSLAR");
+        Assert.Contains("grup", bolumler[0]);
+        Assert.Contains("4 boş yer", bolumler[0]);
+        Assert.DoesNotContain("bireysel", bolumler[0]);
+        Assert.Contains("bireysel", bolumler[1]);
     }
 
     [Fact]
