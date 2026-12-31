@@ -106,7 +106,7 @@ public sealed class GeminiSohbetServisi(HttpClient istemci, string apiAnahtari, 
 public sealed class OllamaSohbetServisi(HttpClient istemci, string adres, string model) : HttpSohbetServisi(istemci)
 {
     public const string VarsayilanAdres = "http://localhost:11434";
-    public const string VarsayilanModel = "llama3.2";
+    public const string VarsayilanModel = "gemma3:4b";
 
     public override string Ad => "Ollama";
     protected override string BaglantiHatasi => $"Ollama'ya ulaşılamadı ({adres}). Programın açık olduğundan emin olun.";
@@ -121,7 +121,8 @@ public sealed class OllamaSohbetServisi(HttpClient istemci, string adres, string
             .Prepend(new { role = "system", content = yonerge });
         return new HttpRequestMessage(HttpMethod.Post, hedef)
         {
-            Content = JsonContent.Create(new { model, messages = tumMesajlar, stream = false })
+            // Sıcaklık 0: model yaratıcı davranmaz, verilen kurs bilgisine bağlı kalır.
+            Content = JsonContent.Create(new { model, messages = tumMesajlar, stream = false, options = new { temperature = 0 } })
         };
     }
 
