@@ -25,7 +25,7 @@ Nesne Tabanlı Programlama dersi dönem projesi. Bir müzik kursunun öğrenci, 
 | DevExpress WinForms 26.2 | Ribbon, Accordion, GridControl, SchedulerControl, ChartControl, LayoutControl, XtraReport |
 | SQLite, Entity Framework Core 10 | Veritabanı ve veri erişimi |
 | Gemini API, Ollama | Yapay zeka asistanı (`HttpClient`) |
-| xUnit, GitHub Actions | 27 test; her gönderimde Windows'ta derleme |
+| xUnit, GitHub Actions | 28 test; her gönderimde Windows'ta derleme |
 
 ## Kurulum ve çalıştırma
 
@@ -51,7 +51,7 @@ dotnet test
 **Yapay zeka asistanı → Asistan ayarları** ekranından birini seçin:
 
 - **Gemini:** [aistudio.google.com](https://aistudio.google.com) adresinden API anahtarı alıp girin. Anahtar Windows hesabınıza bağlı olarak şifrelenir ve repoya girmez.
-- **Ollama:** [ollama.com](https://ollama.com) adresinden kurup `ollama pull llama3.2` komutunu çalıştırın.
+- **Ollama:** [ollama.com](https://ollama.com) adresinden kurup `ollama pull gemma3:4b` komutunu çalıştırın.
 
 Veritabanı ve ayarlar `%LocalAppData%\MuzikKursu` klasöründe durur. Her şeyi sıfırlamak için bu klasörü silin.
 
