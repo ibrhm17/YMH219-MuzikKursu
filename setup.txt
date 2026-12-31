@@ -1,0 +1,14 @@
+   Compressing: D:\a\YMH219-MuzikKursu\YMH219-MuzikKursu\kurulum\..\yayin\tr\UIAutomationClientSideProviders.resources.dll
+   Compressing: D:\a\YMH219-MuzikKursu\YMH219-MuzikKursu\kurulum\..\yayin\tr\UIAutomationProvider.resources.dll
+   Compressing: D:\a\YMH219-MuzikKursu\YMH219-MuzikKursu\kurulum\..\yayin\tr\UIAutomationTypes.resources.dll
+   Compressing: D:\a\YMH219-MuzikKursu\YMH219-MuzikKursu\kurulum\..\yayin\tr\WindowsBase.resources.dll
+   Compressing: D:\a\YMH219-MuzikKursu\YMH219-MuzikKursu\kurulum\..\yayin\tr\WindowsFormsIntegration.resources.dll
+   Compressing Setup program executable
+   Updating version info (Setup.exe)
+   Updating manifest (Setup.exe)
+
+
+Successful compile (55.406 sec). Resulting Setup program filename is:
+D:\a\YMH219-MuzikKursu\YMH219-MuzikKursu\kurulum\cikti\MuzikKursu-Kurulum.exe
+MuzikKursu-Kurulum.exe 101 MB
+True

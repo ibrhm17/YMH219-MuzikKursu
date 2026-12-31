@@ -1,0 +1,20 @@
+  Determining projects to restore...
+  Restored D:\a\YMH219-MuzikKursu\YMH219-MuzikKursu\src\MuzikKursu.Core\MuzikKursu.Core.csproj (in 39 ms).
+  Restored D:\a\YMH219-MuzikKursu\YMH219-MuzikKursu\src\MuzikKursu.Data\MuzikKursu.Data.csproj (in 12.32 sec).
+  Restored D:\a\YMH219-MuzikKursu\YMH219-MuzikKursu\tests\MuzikKursu.Tests\MuzikKursu.Tests.csproj (in 14.36 sec).
+  Restored D:\a\YMH219-MuzikKursu\YMH219-MuzikKursu\src\MuzikKursu.WinForms\MuzikKursu.WinForms.csproj (in 15.89 sec).
+  MuzikKursu.Core -> D:\a\YMH219-MuzikKursu\YMH219-MuzikKursu\src\MuzikKursu.Core\bin\Release\net10.0\MuzikKursu.Core.dll
+  MuzikKursu.Data -> D:\a\YMH219-MuzikKursu\YMH219-MuzikKursu\src\MuzikKursu.Data\bin\Release\net10.0\MuzikKursu.Data.dll
+  MuzikKursu.Tests -> D:\a\YMH219-MuzikKursu\YMH219-MuzikKursu\tests\MuzikKursu.Tests\bin\Release\net10.0\MuzikKursu.Tests.dll
+CSC : warning DX1000: For evaluation purposes only (v26.2.3.0). Redistribution prohibited. Please register a valid license (devexpress.com/DX1000) or purchase a new license (devexpress.com/BUY) to continue use of the following DevExpress product libraries: DevExpress.Xtra*/DevExpress.Win* (XtraSaveFileDialog, RibbonControl, AccordionControl...) - Included in Subscriptions: Universal, DXperience, WinForms;   DevExpress.XtraReports*/DevExpress.*Reporting (XtraReport) - Included in Subscriptions: Universal, DXperience, WinForms, Reporting [D:\a\YMH219-MuzikKursu\YMH219-MuzikKursu\src\MuzikKursu.WinForms\MuzikKursu.WinForms.csproj]
+CSC : warning DX1001: License key is missing or uses invalid format (v26.2.3.0). Use and Redistribution prohibited. If you own a licensed/registered version or if you are using a 30-day trial version of DevExpress product libraries on a development machine, download your personal license key (devexpress.com/DX1001) and place DevExpress_License.txt in the following folder: "%AppData%\DevExpress" (Windows) or "$HOME/Library/Application Support/DevExpress" (macOS) or "$HOME/.config/DevExpress" (Linux). Alternatively, download and run the DevExpress Unified Component Installer to automatically activate your license. [D:\a\YMH219-MuzikKursu\YMH219-MuzikKursu\src\MuzikKursu.WinForms\MuzikKursu.WinForms.csproj]
+  MuzikKursu.WinForms -> D:\a\YMH219-MuzikKursu\YMH219-MuzikKursu\src\MuzikKursu.WinForms\bin\Release\net10.0-windows\MuzikKursu.dll
+
+Build succeeded.
+
+CSC : warning DX1000: For evaluation purposes only (v26.2.3.0). Redistribution prohibited. Please register a valid license (devexpress.com/DX1000) or purchase a new license (devexpress.com/BUY) to continue use of the following DevExpress product libraries: DevExpress.Xtra*/DevExpress.Win* (XtraSaveFileDialog, RibbonControl, AccordionControl...) - Included in Subscriptions: Universal, DXperience, WinForms;   DevExpress.XtraReports*/DevExpress.*Reporting (XtraReport) - Included in Subscriptions: Universal, DXperience, WinForms, Reporting [D:\a\YMH219-MuzikKursu\YMH219-MuzikKursu\src\MuzikKursu.WinForms\MuzikKursu.WinForms.csproj]
+CSC : warning DX1001: License key is missing or uses invalid format (v26.2.3.0). Use and Redistribution prohibited. If you own a licensed/registered version or if you are using a 30-day trial version of DevExpress product libraries on a development machine, download your personal license key (devexpress.com/DX1001) and place DevExpress_License.txt in the following folder: "%AppData%\DevExpress" (Windows) or "$HOME/Library/Application Support/DevExpress" (macOS) or "$HOME/.config/DevExpress" (Linux). Alternatively, download and run the DevExpress Unified Component Installer to automatically activate your license. [D:\a\YMH219-MuzikKursu\YMH219-MuzikKursu\src\MuzikKursu.WinForms\MuzikKursu.WinForms.csproj]
+    2 Warning(s)
+    0 Error(s)
+
+Time Elapsed 00:00:29.19
