@@ -46,6 +46,9 @@ internal static class EkranGoruntuleyici
         using (var form = new DersFormu(uygulama, null)) Cek(form, klasor, "form-ders");
         using (var form = new YoklamaFormu(uygulama, ders.Id, ders.Kurs!.Ad)) Cek(form, klasor, "form-yoklama");
         using (var form = new AyarlarFormu(uygulama.Ayarlar)) Cek(form, klasor, "form-ayarlar");
+        using (var form = new EnstrumanFormu(uygulama, null)) Cek(form, klasor, "form-enstruman");
+        using (var form = new DerslikFormu(uygulama, null)) Cek(form, klasor, "form-derslik");
+        using (var form = new KullaniciFormu(uygulama, null)) Cek(form, klasor, "form-kullanici");
 
         using (var modul = new OgrenciModulu(uygulama))
         using (var rapor = modul.RaporOlustur()) rapor.ExportToPdf(Path.Combine(klasor, "rapor-ogrenciler.pdf"));
